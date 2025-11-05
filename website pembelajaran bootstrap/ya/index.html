@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Belajar Bootstrap Lengkap — TechBlue Academy</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ======= Tech Blue Theme (custom minimal) ======= */
+    :root{
+      --blue-900:#0b2447;
+      --blue-700:#0d6efd;
+      --muted:#6c7a89;
+      --bg:#f4f7fb;
+    }
+    body{
+      font-family: "Inter",system-ui,Segoe UI,Roboto,Arial;
+      background:var(--bg);
+      color:#0c1a2b;
+      scroll-behavior:smooth;
+    }
+
+    /* Navbar */
+    .navbar{
+      background: linear-gradient(90deg,var(--blue-900), #1162c7);
+      box-shadow: 0 4px 18px rgba(13,99,237,0.12);
+    }
+    .navbar .nav-link{ color: rgba(255,255,255,0.95) !important; }
+    .navbar .nav-link.active{ font-weight:600; text-decoration:underline; opacity:1 !important; }
+
+    /* Hero */
+    #hero{
+      background: linear-gradient(135deg,#0d47a1 0%, #42a5f5 100%);
+      color:#fff;
+      min-height:70vh;
+      display:flex;
+      align-items:center;
+      padding:60px 0;
+      border-bottom-left-radius:18px;
+      border-bottom-right-radius:18px;
+    }
+    #hero h1{ font-weight:700; font-size:2.6rem; letter-spacing:0.2px; }
+    #hero p.lead{ font-size:1.05rem; opacity:0.95; }
+
+    /* Sections */
+    section{ padding:70px 0; }
+    .section-title{ color:var(--blue-900); font-weight:700; margin-bottom:1.5rem; }
+
+    /* Cards */
+    .feature-card{ border-radius:12px; border:0; box-shadow:0 6px 20px rgba(8,40,80,0.06); }
+    .code-sample{ background:#eef7ff; border-left:4px solid var(--blue-700); padding:12px; border-radius:8px; overflow:auto; }
+
+    /* Grid demo boxes */
+    .grid-demo{ background:#e8f2ff; color:var(--blue-900); padding:18px; border-radius:8px; border:1px solid rgba(13,99,237,0.08); }
+
+    /* Footer */
+    footer{ background:var(--blue-900); color:#e6f2ff; padding:18px 0; }
+
+    /* Responsive tweaks */
+    @media(max-width:768px){ #hero h1{ font-size:1.8rem; } .nav-link{ font-size:0.95rem; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">TechBlue Academy</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contents">Daftar Isi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#grid">Grid</a></li>
+          <li class="nav-item"><a class="nav-link" href="#components">Komponen</a></li>
+          <li class="nav-item"><a class="nav-link" href="#examples">Contoh</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="mb-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <h1>Belajar Bootstrap — Dari Dasar sampai Mahir</h1>
+          <p class="lead">Panduan lengkap Bootstrap 5: grid, komponen, utilities, responsive, best practices, dan contoh proyek nyata. Cocok untuk pemula sampai yang mau memperdalam front-end.</p>
+          <div class="mt-4">
+            <a href="#contents" class="btn btn-light btn-lg me-2">Mulai Belajar</a>
+            <a href="#examples" class="btn btn-outline-light btn-lg">Lihat Contoh Proyek</a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+          <!-- simple illustration using Bootstrap icons / shapes -->
+          <div class="card feature-card p-4">
+            <div class="d-flex align-items-center">
+              <div class="display-6 text-primary"><i class="bi bi-layout-text-sidebar-reverse"></i></div>
+              <div class="ms-3">
+                <h5 class="mb-0">Praktis & Responsif</h5>
+                <small class="text-muted">Langsung coba contoh dan lihat di HP</small>
+              </div>
+            </div>
+            <hr>
+            <p class="mb-0">Termasuk tips optimasi dan cara kustom Bootstrap untuk tampilan profesional.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENTS / TABLE OF CONTENTS -->
+  <section id="contents">
+    <div class="container">
+      <h2 class="section-title text-center">Daftar Isi Materi Lengkap</h2>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>1. Pengenalan & Instalasi</h5>
+            <p class="mb-1 text-muted small">Apa itu & cara pasang Bootstrap (CDN / NPM / SASS)</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>2. Grid System</h5>
+            <p class="mb-1 text-muted small">Container, Row, Col; breakpoints; nesting; alignment</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>3. Utilities & Spacing</h5>
+            <p class="mb-1 text-muted small">Margin, padding, display, flex, text utilities</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>4. Typography & Images</h5>
+            <p class="mb-1 text-muted small">Headings, lead, img-fluid, figures</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>5. Components (Buttons, Cards, Navbars)</h5>
+            <p class="mb-1 text-muted small">Semua komponen penting dan opsi konfigurasinya</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>6. Forms & Validation</h5>
+            <p class="mb-1 text-muted small">Form controls, custom forms, validation, input groups</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>7. JavaScript Plugins</h5>
+            <p class="mb-1 text-muted small">Modal, Collapse, Tooltip, Popover, Carousel, Offcanvas</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>8. Tables & Data</h5>
+            <p class="mb-1 text-muted small">Tables, responsive tables, striped, hover</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>9. Icons, Theming & Customization</h5>
+            <p class="mb-1 text-muted small">Bootstrap Icons, variables, SASS, build</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>10. Accessibility & Best Practices</h5>
+            <p class="mb-1 text-muted small">Aria, keyboard nav, semantic HTML</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3 feature-card h-100">
+            <h5>11. Mini Project</h5>
+            <p class="mb-1 text-muted small">Buat landing page portofolio & responsive gallery</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAILED MATERIAL: Pengenalan & Instalasi -->
+  <section id="intro">
+    <div class="container">
+      <h2 class="section-title">1. Pengenalan & Instalasi</h2>
+
+      <div class="row">
+        <div class="col-lg-8">
+          <h5>Apa itu Bootstrap?</h5>
+          <p>Bootstrap adalah framework front-end yang menyediakan CSS dan JavaScript siap pakai sehingga kamu dapat membuat antarmuka web responsif dan konsisten dengan cepat.</p>
+
+          <h5>Versi & Sumber</h5>
+          <p>Dokumentasi resmi Bootstrap: <a href="https://getbootstrap.com" target="_blank">getbootstrap.com</a>. Kita menggunakan Bootstrap 5 (tidak memerlukan jQuery).</p>
+
+          <h5>Instalasi Cepat</h5>
+          <p><strong>Via CDN (paling cepat):</strong></p>
+          <div class="code-sample mb-3">
+            <pre class="mb-0"><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+...
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+
+          <p><strong>Via NPM (project modern):</strong></p>
+          <div class="code-sample mb-3">
+            <pre class="mb-0"><code>npm install bootstrap
+// import di JS or SCSS
+import "bootstrap/dist/css/bootstrap.min.css";</code></pre>
+          </div>
+
+          <h5>Via SASS (custom theme)</h5>
+          <p>Jika ingin kustom variable lebih jauh, gunakan source SCSS Bootstrap dan ubah variabel lalu build SASS.</p>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card p-3 feature-card">
+            <h6>Tip Cepat</h6>
+            <ul class="mb-0">
+              <li>Gunakan CDN untuk prototyping</li>
+              <li>Pakai NPM + bundler untuk production</li>
+              <li>Gunakan Live Server (VSCode) untuk preview cepat</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID SYSTEM -->
+  <section id="grid" class="bg-white">
+    <div class="container">
+      <h2 class="section-title">2. Grid System (12 columns)</h2>
+
+      <p>Grid Bootstrap adalah sistem 12 kolom untuk membuat layout responsif. Struktur dasar:</p>
+      <div class="code-sample mb-3">
+        <pre class="mb-0"><code>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;Konten&lt;/div&gt;
+    &lt;div class="col-12 col-md-6 col-lg-8"&gt;Konten&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <h5 class="mt-3">Contoh visual:</h5>
+      <div class="row gy-3">
+        <div class="col-md-4"><div class="grid-demo">.col-md-4</div></div>
+        <div class="col-md-4"><div class="grid-demo">.col-md-4</div></div>
+        <div class="col-md-4"><div class="grid-demo">.col-md-4</div></div>
+      </div>
+
+      <h5 class="mt-4">Breakpoints</h5>
+      <ul>
+        <li><code>.col-</code> (extra small)</li>
+        <li><code>.col-sm-</code> (≥576px)</li>
+        <li><code>.col-md-</code> (≥768px)</li>
+        <li><code>.col-lg-</code> (≥992px)</li>
+        <li><code>.col-xl-</code> (≥1200px)</li>
+      </ul>
+
+      <h5 class="mt-3">Tips & patterns</h5>
+      <ul>
+        <li>Gunakan <code>.container</code> untuk lebar terpusat, <code>.container-fluid</code> untuk full-width.</li>
+        <li>Nesting: baris di dalam kolom boleh.</li>
+        <li>Gunakan utility spacing & alignment untuk menyesuaikan layout.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- UTILITIES -->
+  <section id="utilities">
+    <div class="container">
+      <h2 class="section-title">3. Utilities & Spacing</h2>
+      <p>Bootstrap menyediakan kelas utilitas untuk margin, padding, display, flexbox, text, sizing, dan lain-lain.</p>
+
+      <h5>Spacing</h5>
+      <p>Format: <code>m{t|b|s|e|x|y}-{break?}-{size}</code> & <code>p</code> untuk padding.</p>
+      <div class="row">
+        <div class="col-md-6">
+          <ul>
+            <li><code>.mt-3</code> → margin-top</li>
+            <li><code>.px-4</code> → padding-left & right</li>
+            <li><code>.mx-auto</code> → center horizontal</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-3 feature-card">
+            <h6>Contoh</h6>
+            <div class="p-3 mb-3 bg-light">.p-3 example</div>
+            <div class="mb-3 mx-auto" style="max-width:200px; background:#fff; border:1px solid #e9eefb; padding:16px;">.mx-auto</div>
+          </div>
+        </div>
+      </div>
+
+      <h5 class="mt-3">Display & Flex</h5>
+      <p>Gunakan <code>.d-flex, .justify-content-*, .align-items-*</code> untuk layout fleksibel.</p>
+      <div class="code-sample mb-3">
+        <pre class="mb-0"><code>&lt;div class="d-flex justify-content-between align-items-center"&gt;
+  &lt;div&gt;Left&lt;/div&gt;
+  &lt;div&gt;Right&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY & IMAGES -->
+  <section id="typography" class="bg-white">
+    <div class="container">
+      <h2 class="section-title">4. Typography & Images</h2>
+      <p>Bootstrap memiliki helper untuk headings, lead, small, text alignment, & responsive images.</p>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <h3>Headings</h3>
+          <p class="lead">Class <code>.lead</code> untuk paragraph menonjol.</p>
+          <p class="small text-muted">Gunakan <code>.text-muted</code> untuk teks sekunder.</p>
+        </div>
+        <div class="col-md-6">
+          <h3>Images</h3>
+          <p>Gunakan <code>.img-fluid</code> agar gambar responsif.</p>
+          <div class="card p-3"><img src="https://picsum.photos/600/300?random=1" class="img-fluid rounded" alt="Example"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <div class="container">
+      <h2 class="section-title">5. Komponen Utama</h2>
+
+      <div class="row gy-4">
+        <!-- Buttons -->
+        <div class="col-md-6">
+          <div class="card p-3 feature-card">
+            <h5>Buttons</h5>
+            <p>Berbagai variant: <code>.btn-primary .btn-secondary .btn-outline-*</code></p>
+            <div class="mt-2">
+              <button class="btn btn-primary me-2">Primary</button>
+              <button class="btn btn-outline-primary me-2">Outline</button>
+              <button class="btn btn-success me-2">Success</button>
+              <button class="btn btn-danger">Danger</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="col-md-6">
+          <div class="card p-3 feature-card">
+            <h5>Cards</h5>
+            <p>Gunakan card untuk mempresentasikan konten modular.</p>
+            <div class="card mt-3">
+              <img src="https://picsum.photos/800/300?random=2" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h6 class="card-title">Judul Card</h6>
+                <p class="card-text">Deskripsi singkat untuk card.</p>
+                <a href="#" class="btn btn-primary">Lihat</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navbar -->
+        <div class="col-md-6">
+          <div class="card p-3 feature-card">
+            <h5>Navbar</h5>
+            <p>Navbar responsive sudah siap, gunakan <code>.navbar-expand-*</code> untuk titik break.</p>
+            <div class="mt-3">
+              <nav class="navbar navbar-expand-lg navbar-light bg-light rounded p-2">
+                <div class="container-fluid">
+                  <a class="navbar-brand" href="#">Logo</a>
+                  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navDemo">
+                    <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div class="collapse navbar-collapse" id="navDemo">
+                    <ul class="navbar-nav ms-auto">
+                      <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                      <li class="nav-item"><a class="nav-link" href="#">Docs</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerts & Badges -->
+        <div class="col-md-6">
+          <div class="card p-3 feature-card">
+            <h5>Alerts, Badges, & Toast</h5>
+            <div class="mt-2">
+              <div class="alert alert-info">Info alert — contoh pesan.</div>
+              <span class="badge bg-primary me-2">New</span>
+              <span class="badge bg-success">Online</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMS -->
+  <section id="forms" class="bg-white">
+    <div class="container">
+      <h2 class="section-title">6. Forms & Validation</h2>
+      <p>Bootstrap menyediakan kontrol form ter-styled, input groups, dan validasi kelas berbasis HTML5.</p>
+
+      <div class="row">
+        <div class="col-lg-6">
+          <form class="p-3 card feature-card">
+            <div class="mb-3">
+              <label class="form-label">Nama</label>
+              <input type="text" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Pilihan</label>
+              <select class="form-select">
+                <option>Pilih...</option>
+                <option>Bootstrap Dasar</option>
+                <option>Grid Lanjutan</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Checkbox</label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="agree">
+                <label class="form-check-label" for="agree">Saya setuju</label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary">Kirim</button>
+          </form>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card p-3 feature-card">
+            <h6>Validation sederhana</h6>
+            <p class="small text-muted">Gunakan atribut HTML5 + class <code>.was-validated</code> untuk style validasi.</p>
+            <div class="code-sample">
+              <pre class="mb-0"><code>&lt;form class="needs-validation" novalidate&gt;
+  &lt;input required class="form-control"&gt;
+  &lt;div class="invalid-feedback"&gt;Silakan isi field ini.&lt;/div&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT PLUGINS -->
+  <section id="js-plugins">
+    <div class="container">
+      <h2 class="section-title">7. JavaScript Plugins</h2>
+      <p>Bootstrap bundle includes Popper; plugin populer: Modal, Tooltip, Popover, Collapse, Carousel, Offcanvas.</p>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <h6>Modal — contoh singkat</h6>
+          <p><button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Buka Modal</button></p>
+        </div>
+        <div class="col-md-6">
+          <h6>Tooltip & Popover</h6>
+          <p><button class="btn btn-secondary" data-bs-toggle="tooltip" title="Ini tooltip">Hover me</button></p>
+        </div>
+      </div>
+
+      <!-- Modal markup -->
+      <div class="modal fade" id="exampleModal" tabindex="-1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Contoh Modal</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              Ini isi modal. Kamu bisa meletakkan form, gambar, atau teks panjang di sini.
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+              <button class="btn btn-primary">Simpan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TABLES -->
+  <section id="tables" class="bg-white">
+    <div class="container">
+      <h2 class="section-title">8. Tables & Data</h2>
+      <p>Gunakan classes: <code>.table .table-striped .table-hover .table-responsive</code></p>
+
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr><th>#</th><th>Nama</th><th>Kategori</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Bootstrap Basics</td><td>Front-end</td><td><span class="badge bg-success">Published</span></td></tr>
+            <tr><td>2</td><td>Grid Advanced</td><td>Layout</td><td><span class="badge bg-warning">Draft</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ICONS & THEME -->
+  <section id="icon-theme">
+    <div class="container">
+      <h2 class="section-title">9. Icons, Theming & Customization</h2>
+      <p>Bootstrap Icons: <code>https://icons.getbootstrap.com/</code> — bebas gunakan SVG atau font.</p>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card p-3 feature-card">
+            <h6>Bootstrap Icons</h6>
+            <p><i class="bi bi-house-door-fill me-2"></i><i class="bi bi-code-slash me-2"></i><i class="bi bi-gear-fill"></i></p>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="card p-3 feature-card">
+            <h6>Custom Theme (SASS)</h6>
+            <p>Untuk kustom warna/variable lebih lanjut, impor source SCSS Bootstrap dan override variabel seperti <code>$primary</code>, lalu build SCSS.</p>
+            <div class="code-sample">
+              <pre class="mb-0"><code>// example _custom.scss
+$primary: #0d47a1;
+@import "bootstrap/scss/bootstrap";</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACCESSIBILITY -->
+  <section id="access" class="bg-white">
+    <div class="container">
+      <h2 class="section-title">10. Accessibility & Best Practices</h2>
+      <ul>
+        <li>Gunakan semantic HTML (&lt;nav&gt;, &lt;header&gt;, &lt;main&gt;)</li>
+        <li>Tambahkan ARIA attributes pada komponen interaktif</li>
+        <li>Pastikan kontras warna cukup</li>
+        <li>Keyboard navigation harus berfungsi (tab, enter, esc)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MINI PROJECT -->
+  <section id="examples">
+    <div class="container">
+      <h2 class="section-title">11. Mini Project — Landing Page Sederhana</h2>
+
+      <p>Contoh struktur komponen: hero, features, gallery, contact. Berikut contoh HTML singkat untuk bagian features & gallery (copy ke halamanmu):</p>
+
+      <div class="card p-3 feature-card mb-3">
+        <h6>Features (HTML)</h6>
+        <div class="code-sample">
+          <pre class="mb-0"><code>&lt;section class="py-5"&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="row g-4"&gt;
+      &lt;div class="col-md-4"&gt;&lt;div class="p-3 bg-light rounded"&gt;Feature 1&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="col-md-4"&gt;&lt;div class="p-3 bg-light rounded"&gt;Feature 2&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="col-md-4"&gt;&lt;div class="p-3 bg-light rounded"&gt;Feature 3&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+      </div>
+
+      <h5 class="mb-3">Gallery (responsive grid)</h5>
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><img src="https://picsum.photos/400/300?random=11" class="img-fluid rounded" alt=""></div>
+        <div class="col-6 col-md-3"><img src="https://picsum.photos/400/300?random=12" class="img-fluid rounded" alt=""></div>
+        <div class="col-6 col-md-3"><img src="https://picsum.photos/400/300?random=13" class="img-fluid rounded" alt=""></div>
+        <div class="col-6 col-md-3"><img src="https://picsum.photos/400/300?random=14" class="img-fluid rounded" alt=""></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources" class="bg-white">
+    <div class="container">
+      <h2 class="section-title">12. Resources & Next Steps</h2>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank">Dokumentasi resmi Bootstrap</a></li>
+        <li><a href="https://icons.getbootstrap.com/" target="_blank">Bootstrap Icons</a></li>
+        <li>Praktikkan membuat 3 layout berbeda (landing, dashboard, blog)</li>
+        <li>Pelajari SASS untuk theming lebih lanjut</li>
+      </ul>
+
+      <div class="mt-4">
+        <a href="#examples" class="btn btn-primary me-2">Lihat Contoh</a>
+        <a href="#hero" class="btn btn-outline-primary">Kembali ke Atas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-4">
+    <div class="container text-center">
+      <p class="mb-1">© 2025 TechBlue Academy — Dibuat oleh Raffly</p>
+      <small class="text-muted">Belajar, praktek, build — repeat.</small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS (bundle includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Initialize tooltip example -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+      tooltipTriggerList.map(function (el) { return new bootstrap.Tooltip(el) })
+    });
+  </script>
+</body>
+</html>
